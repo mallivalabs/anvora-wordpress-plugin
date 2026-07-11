@@ -8,10 +8,10 @@ use Anvora\WordPress\Support\UtmBuilder;
 use PHPUnit\Framework\TestCase;
 
 final class RenderingTest extends TestCase {
-	protected function setUp(): void { $GLOBALS['anvora_test_options'] = Options::defaults(); $GLOBALS['anvora_test_admin'] = false; }
+	protected function setUp(): void { $GLOBALS['anvora_test_options'] = array( Options::NAME => Options::defaults() ); $GLOBALS['anvora_test_admin'] = false; }
 
 	public function test_renders_escaped_accessible_link(): void {
-		$GLOBALS['anvora_test_options']['booking_url'] = 'https://www.anvorahq.com/p/acme/services/1';
+		$GLOBALS['anvora_test_options'][ Options::NAME ]['booking_url'] = 'https://www.anvorahq.com/p/acme/services/1';
 		$renderer = new EntryPointRenderer( new Options(), new UtmBuilder( new Options() ), new Sanitizer(), new PrivacyBadgeRenderer() );
 		$html = $renderer->render( 'booking', array( 'label' => '<b>Book</b>', 'new_tab' => true ) );
 		$this->assertStringContainsString( '>Book</a>', $html );

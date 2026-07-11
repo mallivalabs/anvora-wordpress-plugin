@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Anvora for WordPress
- * Plugin URI: https://www.anvorahq.com/
- * Description: Add Anvora booking, services, enquiry, and session entry points to WordPress.
+ * Plugin URI: https://www.anvorahq.com/integrations/wordpress
+ * Description: Official WordPress plugin for Anvora. Turn your WordPress website into a privacy-first front door for secure enquiries, bookings, and trusted interactions.
  * Version: 0.1.0
  * Author: Anvora
  * Author URI: https://www.anvorahq.com/
@@ -11,6 +11,8 @@
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Text Domain: anvora
+ *
+ * @package anvora-wordpress-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -2,6 +2,8 @@
 
 require dirname( __DIR__ ) . '/vendor/autoload.php';
 
+define( 'ANVORA_PLUGIN_FILE', dirname( __DIR__ ) . '/anvora-wordpress.php' );
+
 $GLOBALS['anvora_test_options'] = array();
 $GLOBALS['anvora_enqueued']     = array();
 
@@ -17,6 +19,7 @@ function esc_url_raw( $value ) { return filter_var( $value, FILTER_VALIDATE_URL 
 function esc_url( $value ) { return esc_url_raw( $value ); }
 function esc_attr( $value ) { return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' ); }
 function esc_html( $value ) { return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' ); }
+function plugins_url( $path ) { return 'https://wordpress.example/wp-content/plugins/anvora/' . ltrim( $path, '/' ); }
 function __( $value ) { return $value; }
 function current_user_can() { return ! empty( $GLOBALS['anvora_test_admin'] ); }
 function wp_enqueue_style( $handle ) { $GLOBALS['anvora_enqueued'][] = $handle; }
