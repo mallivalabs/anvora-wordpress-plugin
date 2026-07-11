@@ -1,0 +1,41 @@
+name: Plugin CI
+
+on: [push, pull_request]
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+      - run: composer install --no-interaction --prefer-dist
+      - run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - run: composer test
+      - if: matrix.php == '8.3'
+        run: composer lint
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run build
+      - run: test "$(find blocks -name block.json | wc -l | tr -d ' ')" = 6
+      - run: grep -q '^Tested up to: 7.0$' readme.txt
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git archive --format=zip --output=anvora-wordpress-plugin.zip HEAD
+      - run: unzip -l anvora-wordpress-plugin.zip | grep -q 'anvora-wordpress.php'
+      - run: '! unzip -l anvora-wordpress-plugin.zip | grep -E "node_modules|vendor|\.git/"'

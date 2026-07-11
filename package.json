@@ -1,0 +1,13 @@
+{
+  "name": "anvora-wordpress-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editor assets for Anvora for WordPress",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "lint:js": "wp-scripts lint-js assets/js/blocks.js",
+    "lint:css": "wp-scripts lint-style assets/css/*.css"
+  },
+  "devDependencies": { "@wordpress/scripts": "30.8.0", "typescript": "5.5.4" },
+  "overrides": { "typescript": "5.5.4" }
+}

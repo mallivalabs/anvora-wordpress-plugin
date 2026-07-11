@@ -1,0 +1,74 @@
+.anvora-entry,
+.anvora-block {
+	--anvora-radius: inherit;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.anvora-button {
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--anvora-radius);
+	text-decoration: none;
+}
+
+.anvora-button:focus-visible {
+	outline: 3px solid currentcolor;
+	outline-offset: 3px;
+}
+
+.anvora-button--outline {
+	background: transparent;
+	border: 1px solid currentcolor;
+}
+
+.anvora-button--secondary {
+	filter: saturate(0.75);
+}
+
+.anvora-admin-only-notice,
+.anvora-editor-notice {
+	padding: 0.75rem;
+	border: 1px dashed currentcolor;
+}
+
+.anvora-privacy-badge,
+.anvora-block--privacy-badge {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+
+.anvora-privacy-badge span span,
+.anvora-block--privacy-badge span span {
+	display: block;
+}
+
+.anvora-badge-mark {
+	display: block;
+	flex: 0 0 2rem;
+	width: 2rem;
+	height: 2rem;
+	object-fit: contain;
+}
+
+.is-style-anvora .anvora-button,
+.anvora-button.is-style-anvora {
+	background: #0d2944;
+	color: #fff;
+	border-color: #0d2944;
+}
+
+.is-style-anvora .anvora-button:hover {
+	background: #1fa9a4;
+	border-color: #1fa9a4;
+}
+
+.is-style-anvora.anvora-block--privacy-badge {
+	color: #0d2944;
+}

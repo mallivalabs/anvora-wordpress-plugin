@@ -1,0 +1,12 @@
+.wp-block-anvora-enquiry,
+.wp-block-anvora-booking,
+.wp-block-anvora-join-request,
+.wp-block-anvora-services,
+.wp-block-anvora-continue,
+.wp-block-anvora-privacy-badge {
+	min-height: 48px;
+}
+
+.anvora-editor-notice {
+	font-size: 13px;
+}
