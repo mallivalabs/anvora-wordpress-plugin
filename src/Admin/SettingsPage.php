@@ -47,6 +47,7 @@ final class SettingsPage {
 				<div><h1><?php echo esc_html__( 'Anvora for WordPress', 'anvora' ); ?></h1><p><?php echo esc_html__( 'WordPress is the front door. Sensitive work stays inside Anvora.', 'anvora' ); ?></p></div>
 			</header>
 			<?php $this->notice( $notice ); ?>
+			<?php settings_errors( Options::NAME ); ?>
 			<section class="anvora-panel">
 				<h2><?php echo esc_html__( 'Connection', 'anvora' ); ?></h2>
 				<?php if ( $connected ) : ?>
@@ -68,7 +69,7 @@ final class SettingsPage {
 					</form>
 				<?php endif; ?>
 			</section>
-			<form method="post" action="options.php">
+			<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
 				<?php settings_fields( Settings::GROUP ); ?>
 				<section class="anvora-panel"><h2><?php echo esc_html__( 'Entry points', 'anvora' ); ?></h2><table class="form-table" role="presentation">
 				<?php

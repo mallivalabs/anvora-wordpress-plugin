@@ -5,7 +5,7 @@
  * Description: Official WordPress plugin for Anvora. Turn your WordPress website into a privacy-first front door for secure enquiries, bookings, and trusted interactions.
  * Version: 0.1.0
  * Author: Anvora
- * Author URI: https://www.anvorahq.com/
+ * Author URI: https://www.anvorahq.com/?utm_source=wordpress_plugin&utm_medium=integration&utm_campaign=anvora_wordpress
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Requires at least: 6.6

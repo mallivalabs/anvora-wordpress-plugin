@@ -36,9 +36,24 @@ final class Settings {
 
 		$url_keys = array( 'booking_url', 'services_url', 'enquiry_url', 'session_url', 'continue_url' );
 		foreach ( $url_keys as $key ) {
-			$output[ $key ] = ! empty( $existing['connected'] )
-				? (string) $existing[ $key ]
-				: $this->urls->sanitize( isset( $input[ $key ] ) ? $input[ $key ] : '' );
+			if ( ! empty( $existing['connected'] ) ) {
+				$output[ $key ] = (string) $existing[ $key ];
+				continue;
+			}
+			$submitted      = isset( $input[ $key ] ) ? trim( (string) $input[ $key ] ) : '';
+			$output[ $key ] = $this->urls->sanitize( $submitted );
+			if ( '' !== $submitted && '' === $output[ $key ] ) {
+				add_settings_error(
+					Options::NAME,
+					'anvora_invalid_' . $key,
+					sprintf(
+						/* translators: %s is the human-readable setting name. */
+						__( '%s was not saved because it is not an allowed Anvora URL.', 'anvora' ),
+						ucwords( str_replace( '_', ' ', $key ) )
+					),
+					'error'
+				);
+			}
 		}
 		foreach ( array( 'booking', 'services', 'enquiry', 'session', 'continue' ) as $type ) {
 			$key            = $type . '_label';

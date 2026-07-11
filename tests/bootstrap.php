@@ -6,6 +6,7 @@ define( 'ANVORA_PLUGIN_FILE', dirname( __DIR__ ) . '/anvora-wordpress.php' );
 
 $GLOBALS['anvora_test_options'] = array();
 $GLOBALS['anvora_enqueued']     = array();
+$GLOBALS['anvora_settings_errors'] = array();
 
 function get_option( $name, $default = false ) { return isset( $GLOBALS['anvora_test_options'][ $name ] ) ? $GLOBALS['anvora_test_options'][ $name ] : $default; }
 function update_option( $name, $value ) { $GLOBALS['anvora_test_options'][ $name ] = $value; return true; }
@@ -25,6 +26,7 @@ function current_user_can() { return ! empty( $GLOBALS['anvora_test_admin'] ); }
 function wp_enqueue_style( $handle ) { $GLOBALS['anvora_enqueued'][] = $handle; }
 function wp_get_environment_type() { return 'production'; }
 function apply_filters( $hook, $value ) { return $value; }
+function add_settings_error( $setting, $code, $message, $type = 'error' ) { $GLOBALS['anvora_settings_errors'][] = compact( 'setting', 'code', 'message', 'type' ); }
 function wp_parse_url( $value ) { return parse_url( $value ); }
 function remove_query_arg( $keys, $url ) {
 	$parts = parse_url( $url ); parse_str( isset( $parts['query'] ) ? $parts['query'] : '', $query );

@@ -28,11 +28,20 @@ final class UrlValidator {
 			'anvora_allowed_hosts',
 			array( 'www.anvorahq.com', 'app.anvorahq.com', 'session.anvorahq.com' )
 		);
+		if ( defined( 'ANVORA_ALLOWED_HOSTS' ) && is_array( ANVORA_ALLOWED_HOSTS ) ) {
+			$allowed = array_merge( $allowed, ANVORA_ALLOWED_HOSTS );
+		}
 		$allowed = array_map( 'strtolower', array_map( 'strval', $allowed ) );
-		if ( ! in_array( $host, $allowed, true ) && ! ( $is_local && in_array( $environment, array( 'local', 'development' ), true ) ) ) {
+		$is_anvora_host = 'anvorahq.com' === $host || $this->ends_with( $host, '.anvorahq.com' );
+		if ( ! $is_anvora_host && ! in_array( $host, $allowed, true ) && ! ( $is_local && in_array( $environment, array( 'local', 'development' ), true ) ) ) {
 			return '';
 		}
 		return $value;
+	}
+
+	private function ends_with( $value, $suffix ) {
+		$length = strlen( $suffix );
+		return 0 === $length || substr( $value, -$length ) === $suffix;
 	}
 
 	public function environment() {
