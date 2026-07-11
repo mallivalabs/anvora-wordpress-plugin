@@ -20,7 +20,10 @@ function esc_url_raw( $value ) { return filter_var( $value, FILTER_VALIDATE_URL 
 function esc_url( $value ) { return esc_url_raw( $value ); }
 function esc_attr( $value ) { return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' ); }
 function esc_html( $value ) { return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' ); }
+function esc_html__( $value ) { return esc_html( $value ); }
 function plugins_url( $path ) { return 'https://wordpress.example/wp-content/plugins/anvora/' . ltrim( $path, '/' ); }
+function admin_url( $path = '' ) { return 'https://wordpress.example/wp-admin/' . ltrim( $path, '/' ); }
+function plugin_basename( $path ) { return basename( dirname( $path ) ) . '/' . basename( $path ); }
 function __( $value ) { return $value; }
 function current_user_can() { return ! empty( $GLOBALS['anvora_test_admin'] ); }
 function wp_enqueue_style( $handle ) { $GLOBALS['anvora_enqueued'][] = $handle; }

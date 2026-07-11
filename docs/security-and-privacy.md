@@ -1,21 +1,30 @@
 # Security and privacy
 
-Anvora for WordPress treats WordPress as a discovery and launch surface, not a consultation room.
+Anvora for WordPress treats WordPress as a discovery and launch surface, not as the place where sensitive Anvora work happens.
 
-## Data isolation
+## What the plugin stores
 
-The plugin stores public links, labels, display preferences, UTM settings and a public connection snapshot. It does not store visitor submissions, messages, enquiry content, booking records, participant identity, session content, payment data, files, private notes or audit history.
+- Public Anvora destination URLs.
+- Button labels and display preferences.
+- UTM attribution preferences.
+- A public connection snapshot when optional connected setup is used.
 
-Sensitive conversations, approvals, session governance, participant management, payments and notifications happen inside Anvora.
+## What the plugin does not store
 
-## Integration boundary
+- Visitor messages or enquiry content.
+- Booking or payment records.
+- Session content or participant identities.
+- Files, private notes or audit history.
+- Anvora access tokens, API secrets or private keys.
 
-Manual mode makes no API calls. Optional connected setup sends a short-lived, single-use token and the WordPress site URL to the Anvora Integration Server after an administrator explicitly submits the form. The returned public snapshot is stored locally; there is no polling, cron refresh, frontend request or direct Django API access.
+## Network behavior
 
-## Controls
+Manual setup makes no API request. If an administrator chooses connected setup, the plugin makes one explicit request to the Anvora Integration Server to import public workspace links. The plugin does not poll Anvora, run background synchronization or make Anvora requests when visitors view a public page.
 
-Settings writes require `manage_options` and WordPress nonces. Values are sanitized before storage and escaped at output. URLs are restricted to the active Anvora environment, with non-production overrides available only through server-side configuration. Setup credentials are never stored.
+## WordPress controls
+
+Settings changes require an administrator capability and WordPress nonce validation. Stored values are sanitized, rendered values are escaped, and frontend assets are bundled locally.
 
 ## Compliance disclaimer
 
-The plugin does not claim complete anonymity, no logging, zero knowledge, anonymous payments, HIPAA compliance, GDPR compliance or guaranteed regulatory compliance. Site owners remain responsible for their own legal and operational obligations.
+The plugin does not claim complete anonymity, no logging, zero knowledge, anonymous payments, HIPAA compliance, GDPR compliance or guaranteed regulatory compliance. Site owners remain responsible for their own legal, professional and operational obligations.

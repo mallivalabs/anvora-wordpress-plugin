@@ -34,6 +34,8 @@ final class Plugin {
 		( new SettingsPage( $options ) )->register();
 		( new ConnectionController( new SetupClient(), $urls ) )->register();
 		( new ShortcodeRegistrar( $renderer, $badge ) )->register();
+		add_filter( 'plugin_action_links_' . plugin_basename( $this->file ), array( $this, 'settings_link' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'documentation_link' ), 10, 2 );
 		add_action(
 			'init',
 			function () use ( $renderer, $badge ) {
@@ -46,6 +48,22 @@ final class Plugin {
 
 	public function register_assets() {
 		wp_register_style( 'anvora-frontend', plugins_url( 'assets/css/frontend.css', $this->file ), array(), ANVORA_VERSION );
+	}
+
+	public function settings_link( $links ) {
+		array_unshift(
+			$links,
+			'<a href="' . esc_url( admin_url( 'options-general.php?page=anvora-settings' ) ) . '">' . esc_html__( 'Settings', 'anvora' ) . '</a>'
+		);
+		return $links;
+	}
+
+	public function documentation_link( $links, $plugin_file ) {
+		if ( plugin_basename( $this->file ) !== $plugin_file ) {
+			return $links;
+		}
+		$links[] = '<a href="' . esc_url( 'https://github.com/mallivalabs/anvora-wordpress-plugin#readme' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Documentation', 'anvora' ) . '</a>';
+		return $links;
 	}
 
 	public function privacy_policy() {
